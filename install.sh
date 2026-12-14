@@ -12,14 +12,19 @@ esac
 
 mkdir -p "$skills_dir"
 target="$skills_dir/book-to-decks"
-if [ -L "$target" ]; then
+if [ "$(cd "$target" 2>/dev/null && pwd -P)" = "$(cd "$here" && pwd -P)" ]; then
+  echo "already installed at $target"
+elif [ -L "$target" ]; then
   rm "$target"
+  ln -s "$here" "$target"
+  echo "linked $target -> $here"
 elif [ -e "$target" ]; then
   echo "$target exists and is not a symlink; move it away first" >&2
   exit 1
+else
+  ln -s "$here" "$target"
+  echo "linked $target -> $here"
 fi
-ln -s "$here" "$target"
-echo "linked $target -> $here"
 
 "$python_bin" -m pip install -q -r "$here/requirements.txt"
 echo "python dependencies installed with $python_bin"
