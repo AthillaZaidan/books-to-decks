@@ -1,0 +1,238 @@
+deck:
+  title: Showcase of every layout
+  course: "IF3110 Web-Based Application Development"
+  institution: ["School of Electrical Engineering and Informatics", "Institut Teknologi Bandung"]
+  footer: "IF3110/Web APIs"
+  date: "23/11/2026"
+  chrome: classic
+slides:
+  - layout: title
+    title: REST API Design
+  - layout: bullets
+    title: Why design an API?
+    size: 27
+    bullets:
+      - plain: "Suppose GET /products returns:"
+      - "An **array of products** when products exist."
+      - "The string \"No products\" when there are no products."
+      - plain: "This creates problems because:"
+      - "Clients must handle **two different response types**."
+      - "Clients cannot rely on a **single documented schema**."
+      - "Client-side code becomes more complex and error-prone."
+  - layout: figure
+    title: "Layer 1: capabilities before HTTP paths"
+    image: fig/latency.png
+    caption: "90 requests take 50 ms and 10 take 500 ms: the mean hides the slow tail."
+    source: "Author, 2nd ed., Figure 2.3, p. 29"
+  - layout: agenda
+    title: Agenda
+    items:
+      - {title: Why web app security is your job}
+      - {title: "OWASP Top 10:2025 – the roadmap"}
+      - {title: "Browser-side: SOP, XSS, CSP, CORS"}
+      - {title: Attacks on the server and the session}
+      - {title: Defense in depth}
+      - {title: Privacy and UU PDP}
+    highlight: [2]
+  - layout: section
+    number: "01"
+    title: The monolith and its limits
+    subtitle: Start from what most systems are, and why that is often fine.
+  - layout: mapping
+    title: Five reasons teams move to microservices
+    headers: {from: "Year-3 pain", to: "What microservices offer"}
+    rows:
+      - {from: Teams block each other, to: Team autonomy, text: Each team owns a few services end to end.}
+      - {from: "Release train, risky deploys", to: Independent deployment, text: Small changes ship alone; rollback is cheap.}
+      - {from: Flash sale needs a whole-app copy, to: Targeted scaling, text: Scale only the Ticket service.}
+      - {from: One bug takes the site down, to: Fault isolation, text: "A failing service degrades one feature, if designed for it."}
+      - {from: Stuck on one stack, to: Technology choice, text: "Pick the right tool per service, e.g., a search engine for Catalog."}
+    takeaway: "No pain, no reason: each benefit answers a specific problem."
+  - layout: flow
+    title: Producer, broker, consumer
+    nodes:
+      - {id: p, label: PRODUCER, sub: creates a message}
+      - {id: b, label: BROKER, sub: stores and routes, kind: solid}
+      - {id: c, label: CONSUMER, sub: handles the message}
+    edges:
+      - {from: p, to: b, label: publish}
+      - {from: b, to: c, label: deliver}
+    takeaway: The producer does not need to know when the consumer runs.
+  - layout: code
+    title: Fixing XSS
+    blocks:
+      - title: DOM (JavaScript)
+        lang: javascript
+        code: |
+          // ✗ parses HTML: <img onerror=…> runs
+          el.innerHTML = "Hello " + name;
+          // ✓ treated as plain text
+          el.textContent = "Hello " + name;
+      - title: Server template (PHP)
+        lang: html+php
+        code: |
+          <!-- ✗ raw output -->
+          <p><?= $_GET['q'] ?></p>
+          <!-- ✓ HTML-encoded -->
+          <p><?= htmlspecialchars($_GET['q'], ENT_QUOTES) ?></p>
+    points:
+      - {title: Encode for the context, text: "HTML body, attributes, JavaScript and URLs each need their own escaping"}
+      - {title: Let the framework escape, text: "React, Vue, Blade, EJS <%= %> escape by default – avoid innerHTML, dangerouslySetInnerHTML, v-html"}
+      - {title: Sanitize rich HTML, text: "When users may submit HTML, clean it with a library such as DOMPurify"}
+      - {title: Limit the damage, text: "HttpOnly cookies can't be read by injected scripts"}
+    banner: "One missed spot is enough.  **What if we miss one?**  → a second layer: Content Security Policy"
+  - layout: steps
+    title: Rolling out CSP safely
+    items:
+      - {title: Report-Only, text: "Send Content-Security-Policy-Report-Only. Nothing breaks."}
+      - {title: Collect, text: Browsers report every violation to your endpoint.}
+      - {title: Fix, text: "Move inline scripts and onclick handlers into files; add nonces."}
+      - {title: Enforce, text: "Switch to Content-Security-Policy. Keep reporting on."}
+    code: |
+      Content-Security-Policy-Report-Only:
+        script-src 'nonce-{RANDOM}' 'strict-dynamic'; object-src 'none';
+        base-uri 'none'; report-uri /csp-report; report-to csp-endpoint
+      Reporting-Endpoints: csp-endpoint="https://app.example.com/csp-report"
+    lang: http
+    note: {label: Tip, text: "send reports with both report-uri and report-to – browser support for report-to is still uneven."}
+  - layout: table
+    title: Why API design matters
+    columns: [Benefit, Design mechanism, Practical effect]
+    rows:
+      - [Developer productivity, Clear names and consistent behavior, Less guesswork and integration rework]
+      - [Architectural flexibility, A stable business-facing contract, Internal changes affect fewer clients]
+      - [Efficient operation, Bounded data and appropriate caching, Less avoidable traffic and processing]
+      - [Safer evolution, Compatibility review and migration, Lower risk for existing consumers]
+  - layout: think
+    kicker: "Experiment 1 · Think"
+    question: "Service B has free slots again after each report. Why are most users refused instead of waiting their turn?"
+    follow: "Follow Up: Would adding more B replicas fix this?"
+  - layout: lab
+    kicker: "Experiment 1 · Run"
+    title: "Blocking: the client waits"
+    steps:
+      - {title: Start the sync scenario, code: "docker compose --profile sync up --build"}
+      - {title: Send one request and feel the wait, code: "curl -X POST localhost:3000/reports \\\n-H \"content-type: application/json\" \\\n-d '{\"email\":\"me@example.com\"}'"}
+      - {title: "30 users arrive, 10 per second", code: "node load-test.js localhost:3000 30 10"}
+    predict: {text: "Of 30 users, how many get **200**? What happens to the rest?"}
+    link: "Lecture link: “When HTTP waits” (slide 4)"
+  - layout: columns
+    title: Why the big companies did it
+    columns:
+      - title: Amazon
+        subtitle: "Monolith → services, 2001–2006"
+        bullets: ["Started as one application (\"Obidos\").", "By 2001 the front end could not scale with the business.", "Rule: a service owns its data; others use its interface only."]
+      - title: Netflix
+        subtitle: "Data center monolith → cloud services, 2008–2016"
+        bullets: ["Aug 2008: database corruption stopped DVD shipping for 3 days.", "Rebuilt as many small, horizontally scalable services on AWS.", "Finished the migration in January 2016."]
+    takeaway: "Both moved because of scale: many teams and heavy load, not fashion."
+  - layout: compare
+    title: Allowlist CSP vs strict CSP
+    columns:
+      - {title: Allowlist CSP, tone: bad, bullets: ["Trusts **hosts**: easy to write, easy to bypass.", "One allowed host that serves JSONP is enough."]}
+      - {title: "Strict CSP (recommended)", tone: good, bullets: ["Trusts **individual scripts** via nonces or hashes.", "New random nonce for every response."]}
+  - layout: cards
+    title: Monoliths are not bad
+    items:
+      - {title: Simple deployment, text: "One artifact to build, ship and roll back."}
+      - {title: Easier debugging, text: "One process, one log, one stack trace."}
+      - {title: Simpler end-to-end testing, text: "Start one app and test the whole flow."}
+      - {title: Direct code reuse, text: "Need shared logic? Just call the function."}
+      - {title: No network between modules, text: "In-process calls are fast and do not fail halfway."}
+      - {title: Fast start for small teams, text: "Ideal for early products and changing requirements."}
+    takeaway: A monolith is a sensible default, not a legacy mistake.
+  - layout: statement
+    title: It is mostly about organization
+    quote: "Microservices buy you options."
+    by: James Lewis
+    items:
+      - {title: "Technical pain?", text: "Cheaper fixes exist first: scale out the monolith, add caching, modularize the code."}
+      - {title: "Organizational pain?", text: "Many teams blocking each other is the problem microservices solve best."}
+      - {title: The price, text: "More network calls, harder data consistency, more to operate and monitor."}
+    highlight: [1]
+  - layout: points
+    title: Data protection principles
+    items:
+      - {title: Lawfulness and transparency, text: "Tell users what you collect and why, in plain language."}
+      - {title: Purpose limitation, text: "Use data only for the purpose you declared."}
+      - {title: Data minimisation, text: "Collect only what the feature actually needs."}
+      - {title: Storage limitation, text: "Delete or anonymise data you no longer need."}
+  - layout: bullets
+    title: Why percentiles matter more than averages
+    image: fig/latency.png
+    split: 0.42
+    bullets:
+      - "**Mean:** 95 ms"
+      - "**p50 (median):** 50 ms"
+      - {text: "**p95:** 500 ms", sub: ["The slowest 5% of requests"]}
+      - "The mean hides that **10% of users wait 10× longer**."
+  - layout: equation
+    title: Little's law sizes the worker pool
+    side: right
+    equations:
+      - tex: 'L = \lambda W'
+        label: Requests in the system = arrival rate × time in system
+      - tex: 'N_{\text{workers}} \geq \left\lceil \frac{\lambda \cdot \bar{t}_{\text{job}}}{\rho_{\max}} \right\rceil'
+        label: Keep utilisation below a target
+    bullets:
+      - 'At $\lambda = 200$ req/s and $W = 0.25$ s, $L = 50$ requests are in flight'
+      - 'Jobs of $\bar{t} = 2$ s at $\rho_{\max} = 0.7$ need **572 workers**'
+      - 'Queue time explodes as $\rho \to 1$'
+    source: "Little, Operations Research 9(3), 1961"
+  - layout: equation
+    title: The mean hides what the p95 shows
+    equations:
+      - tex: '\bar{t} = \frac{1}{n}\sum_{i=1}^{n} t_i \qquad p_{95} = t_{(\lceil 0.95\,n \rceil)}'
+        label: Mean of all latencies versus the 95th percentile of the sorted latencies
+    bullets:
+      - 'Sort the $n$ latencies; $p_{95}$ is the value at rank $\lceil 0.95\,n \rceil$'
+      - 'With $n = 1000$, $p_{95}$ is the **950th** fastest request'
+      - 'One slow outlier moves $\bar{t}$ but leaves $p_{50}$ alone'
+    takeaway: Report percentiles; the mean averages away the users who suffer.
+  - layout: bullets
+    title: Fan-out makes tail latency everyone's problem
+    bullets:
+      - 'A page calls $N$ services in parallel and waits for the slowest'
+      - 'If each is fast 99% of the time, the page is fast with probability $0.99^N$'
+      - 'At $N = 100$ that is only **37%**'
+    equation:
+      - tex: 'P(\text{page fast}) = \prod_{k=1}^{N} P(\text{service}_k \text{ fast}) = 0.99^{N}'
+        label: Independent calls, each under its own p99
+    takeaway: Optimise the p99 of every dependency, not its mean.
+  - layout: flow
+    title: The ticket flow, as asynchronous events
+    nodes:
+      - {id: gw, label: Gateway, sub: "201 · 15 ms each"}
+      - {id: topic, label: Topic, sub: ticket.purchased, kind: solid}
+      - {id: t, label: Ticket}
+      - {id: p, label: Payment}
+      - {id: f, label: Fraud check, kind: alert}
+    edges:
+      - {from: gw, to: topic, label: publish}
+      - {from: topic, to: t}
+      - {from: topic, to: p}
+      - {from: topic, to: f, dashed: true}
+    groups:
+      - {label: Consumers, nodes: [t, p, f]}
+    takeaway: An event decouples failure and latency.
+  - layout: flow
+    title: Job status lifecycle
+    direction: TB
+    nodes:
+      - {id: q, label: QUEUED}
+      - {id: r, label: RUNNING, kind: solid}
+      - {id: s, label: SUCCEEDED, kind: ok}
+      - {id: f, label: FAILED, kind: alert}
+    edges:
+      - {from: q, to: r}
+      - {from: r, to: s}
+      - {from: r, to: f}
+    takeaway: A job resource makes asynchronous work visible.
+  - layout: summary
+    title: Key takeaways
+    bullets:
+      - "Accept early: return **202** and a job URL instead of holding the connection."
+      - "Decouple with messages: the producer never waits for the consumer."
+      - "Design for retries: **idempotent** handlers and a dead-letter queue."
+  - layout: section
+    title: Questions?
