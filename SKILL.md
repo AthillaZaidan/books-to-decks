@@ -14,7 +14,7 @@ Read before writing any spec:
 - [splitting.md](splitting.md): how to cut a book into decks and plan each deck.
 - [examples/showcase.yaml](examples/showcase.yaml): a working spec that uses every layout.
 
-Python: conda base (`/Users/athilla/anaconda3/bin/python`). Scripts live in `~/.claude/skills/book-to-decks/scripts/` (below: `$SK`).
+Python: any Python 3.10+ with `requirements.txt` installed (`python3`, or your conda base). Scripts live in `~/.claude/skills/book-to-decks/scripts/` (below: `$SK`).
 
 ## Setup check (once per machine)
 
