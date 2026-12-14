@@ -5,7 +5,7 @@ editing of the slides. The deck is only a sample of the layouts; the content is 
 
 Download the results: [showcase.pptx](demo/showcase.pptx) (editable) and [showcase.pdf](demo/showcase.pdf).
 
-![All 24 slides of the showcase deck](demo/contact-sheet.jpg)
+![All 25 slides of the showcase deck](demo/contact-sheet.jpg)
 
 ## What the builder produces
 
@@ -23,7 +23,7 @@ Download the results: [showcase.pptx](demo/showcase.pptx) (editable) and [showca
 
 Diagrams are real PowerPoint shapes and text, so they stay editable. Only equations and cited book figures are images.
 
-## A session end to end
+## A session end to end (illustrative)
 
 ```
 you     > bikin PPT dari buku ini, pecah per materi: ~/Books/distributed-systems.pdf
