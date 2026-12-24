@@ -1,19 +1,17 @@
-# PPT-WBD style guide
+# Lecture deck style guide
 
-Derived from the 23 IF3110 decks (936 slides, about 54k words, 58 words per slide on average) in
-`~/Documents/IF-ITB/Semester-5/WBD/PPT-WBD`. All measurements are in the original 960x540 pt frame
-(13.33x7.5 in, 16:9). Exports are rendered at 1920x1080 px (2 px per pt).
+All measurements are in the 960x540 pt frame (13.33x7.5 in, 16:9). Exports are rendered at 1920x1080 px (2 px per pt).
 
-## Three generations of the template
+## Chrome variants
 
-| Generation | Decks | Look | Use? |
-|---|---|---|---|
-| Legacy | 1 Intro, 2 Internet App | White, ITB logo on title, thin navy bar at the bottom, small blue titles | No |
-| Classic | 3 to 14, 19, 20, 22, 23 | Blue title bar 72 pt high, title about 44 pt, square blue bullets, large grey body text | Yes, default chrome |
-| Modern | 15 to 18, 21 | Classic chrome or a slimmer 49 pt bar, plus components: light panels, solid blue nodes, numbered dividers, takeaway line, tip boxes, think/lab slides | Yes, all components |
+| Variant | Look | Use? |
+|---|---|---|
+| Legacy | White, university logo on title, thin navy bar at the bottom, small blue titles | No |
+| Classic | Blue title bar 72 pt high, title about 44 pt, square blue bullets, large grey body text | Yes, default chrome |
+| Modern | Classic chrome or a slimmer 49 pt bar, plus components: light panels, solid blue nodes, numbered dividers, takeaway line, tip boxes, think/lab slides | Yes, all components |
 
-The builder's `classic` chrome is the default and combines classic chrome with modern components (as in 21 Web Security).
-`compact` reproduces the 49 pt bar of 18 Microservices.
+The builder's `classic` chrome is the default and combines classic chrome with modern components.
+`compact` uses the slimmer 49 pt bar.
 
 ## Design tokens
 
@@ -49,7 +47,7 @@ Typography: Roboto Condensed everywhere (Regular and Bold), Roboto Mono for code
 | Figure explanation | 21 | Regular `#595959` under the figure |
 | Citation | 11 to 13 | Regular `#595959` at the bottom |
 | Kicker / small caps labels | 12 to 16 | Bold, uppercase, letter-spaced feel |
-| Footer | 12 (classic) / 9.8 (compact) | date left, `IF3110/<Topic>` centre, page number right |
+| Footer | 12 (classic) / 9.8 (compact) | date left, `<Course>/<Topic>` centre, page number right |
 
 ## Slide anatomy
 
@@ -64,8 +62,9 @@ Typography: Roboto Condensed everywhere (Regular and Bold), Roboto Mono for code
 
 ## How the decks are written
 
-**Language and voice.** English, plain and direct, present tense, second person in instructions ("Send one request and feel the wait").
-Indonesian context appears where it matters (UU PDP, Jakarta users, campus examples).
+**Language and voice.** Always ask the user which language to use before building any deck—do not assume a default.
+Write plain and direct prose in the chosen language, present tense, second person in instructions (for example, "Send one request and feel the wait").
+Local context appears where it matters and is noted as an addition.
 
 **Titles.**
 - Short, sentence case: "Why percentiles matter more than averages", "Cache invalidation: the hardest problem".
@@ -81,7 +80,7 @@ A lead line without a bullet ("This creates problems because:") introduces a lis
 
 **Running example.** Each deck threads one concrete scenario through every part: campus ticketing (Microservices),
 library book loan (REST, from the book's own example), a 30-second report (Async), Live Block Tower (Production).
-Prefer the book's own example; otherwise pick one familiar to Indonesian CS students.
+Prefer the book's own example; otherwise pick one familiar to the target audience.
 
 **Code.** Short, runnable-looking snippets. Go on the server, JavaScript in the browser, PHP where the topic demands it.
 Wrong and right side by side with `// ✗` and `// ✓`. Terminal commands in dark blocks.
@@ -118,13 +117,13 @@ Lecture skeleton:
 7. References and further reading
 8. Exit ticket, "Questions?" or "Next session" slide
 
-## IF3110 defaults
+## Default deck header
 
 ```yaml
 deck:
-  course: "IF3110 – Web-based Application Development"
-  institution: ["School of Electrical Engineering and Informatics", "Institut Teknologi Bandung"]
-  footer: "IF3110/<Deck topic>"
+  course: "COURSE – Course Name"
+  institution: ["School or Department", "University"]
+  footer: "COURSE/<Deck topic>"
   date: "DD/MM/YYYY"
   chrome: classic
 ```
