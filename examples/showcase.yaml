@@ -1,8 +1,8 @@
 deck:
   title: Showcase of every layout
-  course: "IF3110 Web-Based Application Development"
-  institution: ["School of Electrical Engineering and Informatics", "Institut Teknologi Bandung"]
-  footer: "IF3110/Web APIs"
+  course: "CS101 – Web-Based Application Development"
+  institution: ["Department of Computer Science", "Example University"]
+  footer: "CS101/Web APIs"
   date: "23/11/2026"
   chrome: classic
 slides:
