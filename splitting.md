@@ -51,3 +51,5 @@ Present the split as a table and wait for approval:
 - [ ] Every figure is complete, sharp at 1920 px, and cited with the right figure number and page.
 - [ ] Running example appears in at least half of the parts.
 - [ ] Title, agenda or outcomes, summary, references and exit ticket are present.
+- [ ] Final output is a PDF saved inside `decks/` (e.g., `decks/N-Title.pdf`).
+- [ ] All temporary/working files (`.pptx`, `.yaml`, `.lint.json`, PNGs, contact sheets, cropped figures, `WORK/`) are deleted after delivery.
