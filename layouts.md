@@ -11,9 +11,9 @@ brief:
   running_example: ...
 deck:
   title: Asynchronous Processing
-  course: "IF3110 – Web-based Application Development"
-  institution: ["School of Electrical Engineering and Informatics", "Institut Teknologi Bandung"]
-  footer: "IF3110/Asynchronous Processing"
+  course: "COURSE – Course Name"
+  institution: ["School or Department", "University"]
+  footer: "COURSE/Asynchronous Processing"
   date: "23/11/2026"
   chrome: classic
 slides:
