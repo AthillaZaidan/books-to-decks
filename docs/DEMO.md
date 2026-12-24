@@ -26,8 +26,11 @@ Diagrams are real PowerPoint shapes and text, so they stay editable. Only equati
 ## A session end to end (illustrative)
 
 ```
-you     > bikin PPT dari buku ini, pecah per materi: ~/Books/distributed-systems.pdf
-claude  > (runs ingest_book.py) Proposed split, 12 decks:
+you     > bikin PDF slide dari buku ini, pecah per materi: ~/Books/distributed-systems.pdf
+claude  > Before I start, what language should the decks be written in (e.g., English or Indonesian)?
+          Also let me know any course code/name, institution, date, or target slide count if you want them set.
+you     > English, CS301 Distributed Systems
+claude  > (runs ingest_book.py into .work/) Proposed split, 12 decks:
           | # | Deck                  | Chapters | Pages    | ~Slides | Running example   |
           | 1 | Why distributed       | 1        | 1-28     | 38      | ticket shop       |
           | 2 | Time and ordering     | 2-3      | 29-96    | 52      | chat messages     |
@@ -35,9 +38,10 @@ claude  > (runs ingest_book.py) Proposed split, 12 decks:
           Skipped: preface, appendices. OK to proceed?
 you     > ok, mulai dari deck 2
 claude  > (reads the chapters, writes brief + spec, crops cited figures, builds, previews,
-          checks every contact sheet, fixes overfull slides)
-          Done: out/02-Time-and-Ordering.pptx and .pdf, 47 slides, 5 parts, 4 figures cited
+          checks every contact sheet, fixes overfull slides, exports PDF to decks/, deletes .work/)
+          Done: decks/02-Time-and-Ordering.pdf, 47 slides, 5 parts, 4 figures cited
           (Author, 2nd ed., Figure 3.2, p. 71 ...). Unsure about: slide 31 example is added, marked in notes.
+          All intermediate files (.pptx, .yaml, .lint.json, PNGs, contact sheets, cropped figures) removed.
 ```
 
 ## Try it yourself without a book
@@ -53,5 +57,6 @@ Edit the YAML, rebuild, and look at the result; the builder prints a warning whe
 
 ## Rebuild an existing deck
 
-Tell Claude to convert an old PDF or PPTX into this style. It extracts the text and images, writes a spec slide by slide
-and keeps the slide order unless you ask for restructuring.
+Tell Claude to convert an old PDF or PPTX into this style. It asks for the desired language first, extracts the text
+and images, writes a spec slide by slide, keeps the slide order unless you ask for restructuring, outputs only the
+final PDF to `decks/`, and deletes all leftover working files.
